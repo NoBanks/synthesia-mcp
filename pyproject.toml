@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "synthesia-mcp"
+version = "0.1.0"
+description = "MCP server for Synthesia REST API, the AI video generation platform. 8 tools for AI agents to create videos (env-gated), inspect videos + templates, list avatars + voices, list webhooks. Video creation env-gated by SYNTHESIA_ALLOW_CREATE=true."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Ryan Hammer (NoBanks)", email = "nobanksnearby@gmail.com" }]
+requires-python = ">=3.11"
+keywords = ["mcp", "model-context-protocol", "synthesia", "ai-video", "avatars", "ai-agents"]
+classifiers = ["Development Status :: 4 - Beta", "Intended Audience :: Developers", "License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12"]
+dependencies = ["mcp>=1.0.0", "httpx>=0.27.0", "pydantic>=2.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "pytest-asyncio>=0.21.0", "respx>=0.20.0"]
+
+[project.scripts]
+synthesia-mcp = "synthesia_mcp.server:main_sync"
+
+[project.urls]
+Homepage = "https://www.synthesia.io/"
+Documentation = "https://docs.synthesia.io/"
+Repository = "https://github.com/NoBanks/synthesia-mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["synthesia_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
